@@ -259,7 +259,7 @@ function setupEvents() {
 			clearInputValue();
 		});
 	}
-	
+
 	// Add event listeners to the input element
 	input.addEventListener("keydown", function(e) {
 	  if (e.key === "Enter") {
@@ -278,7 +278,7 @@ function setupEvents() {
 		input.blur();
 	  }
 	});
-	
+
 	input.addEventListener("blur", handleInputBlur);
 	input.addEventListener("focus", handleInputFocus);
 }
@@ -355,7 +355,7 @@ function clearUrl() {
 // Function to submit the form
 function submitForm() {
 	console.log("Submitted");
-	// Grab a pointer to the element	
+	// Grab a pointer to the element
 	var foodInput = document.getElementById("foodInput");
 	// Grab the input
 	var raw = foodInput.value.trim();
@@ -566,7 +566,7 @@ function date ( format, timestamp ) {
 		var june2 = new Date(temp.slice(0, temp.lastIndexOf(' ')-1));
 		var std_time_offset = (jan1 - jan2) / (1000 * 60 * 60);
 		var daylight_time_offset = (june1 - june2) / (1000 * 60 * 60);
- 
+
 		if (std_time_offset === daylight_time_offset) {
 		    dst = 0; // daylight savings time is NOT observed
 		} else {
@@ -586,7 +586,7 @@ function date ( format, timestamp ) {
 	var txt_months =  ["", "January", "February", "March", "April",
 		"May", "June", "July", "August", "September", "October", "November",
 		"December"];
- 
+
 	var f = {
 		// Day
 		    d: function (){
@@ -615,26 +615,26 @@ function date ( format, timestamp ) {
 		    z: function (){
 		        return (jsdate - new Date(jsdate.getFullYear() + "/1/1")) / 864e5 >> 0;
 		    },
- 
+
 		// Week
 		    W: function (){
- 
+
 		        var a = f.z(), b = 364 + f.L() - a;
 		        var nd2, nd = (new Date(jsdate.getFullYear() + "/1/1").getDay() || 7) - 1;
- 
+
 		        if (b <= 2 && ((jsdate.getDay() || 7) - 1) <= 2 - b){
 		            return 1;
-		        } 
+		        }
 		        if (a <= 2 && nd >= 4 && a >= (6 - nd)){
 		            nd2 = new Date(jsdate.getFullYear() - 1 + "/12/31");
 		            return that.date("W", Math.round(nd2.getTime()/1000));
 		        }
-		        
+
 		        var w = (1 + (nd <= 3 ? ((a + nd) / 7) : (a - (7 - nd)) / 7) >> 0);
- 
+
 		        return (w ? w : 53);
 		    },
- 
+
 		// Month
 		    F: function (){
 		        return txt_months[f.n()];
@@ -659,7 +659,7 @@ function date ( format, timestamp ) {
 		        }
 		        return 30;
 		    },
- 
+
 		// Year
 		    L: function (){
 		        var y = f.Y();
@@ -680,7 +680,7 @@ function date ( format, timestamp ) {
 		    y: function (){
 		        return (jsdate.getFullYear() + "").slice(2);
 		    },
- 
+
 		// Time
 		    a: function (){
 		        return jsdate.getHours() > 11 ? "pm" : "am";
@@ -730,7 +730,7 @@ function date ( format, timestamp ) {
 		    u: function (){
 		        return pad(jsdate.getMilliseconds()*1000, 6);
 		    },
- 
+
 		// Timezone
 		    e: function () {
 /*                var abbr='', i=0;
@@ -789,7 +789,7 @@ function date ( format, timestamp ) {
 		    Z: function (){
 		       return -jsdate.getTimezoneOffset()*60;
 		    },
- 
+
 		// Full Date/Time
 		    c: function (){
 		        return f.Y() + "-" + f.m() + "-" + f.d() + "T" + f.h() + ":" + f.i() + ":" + f.s() + f.P();
@@ -801,7 +801,7 @@ function date ( format, timestamp ) {
 		        return Math.round(jsdate.getTime()/1000);
 		    }
 	};
- 
+
 	return format.replace(/[\\]?([a-zA-Z])/g, function (t, s){
 		if ( t!=s ){
 		    // escaped
