@@ -43,6 +43,7 @@ function init() {
 	setupEvents();
 	attachLogClickHandler();
 	setupTypeToggle();
+	setupExportLink();
 }
 
 // Function to update the page based on the current user data
@@ -119,6 +120,55 @@ function setupTypeToggle() {
 			input.focus();
 		}
 	});
+}
+
+// Wire up export link
+function setupExportLink() {
+	const link = document.getElementById("exportLink");
+	if (!link) {
+		return;
+	}
+	link.addEventListener("click", function(e) {
+		e.preventDefault();
+		exportEntriesToClipboard();
+	});
+}
+
+function exportEntriesToClipboard() {
+	const normalized = normalizeEntries(entries);
+	const prompt = buildAIPrompt(normalized);
+	const json = JSON.stringify(normalized, null, 2);
+	if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+		navigator.clipboard.writeText(prompt).catch(function(err) {
+			console.warn("Clipboard write failed", err);
+		});
+		return;
+	}
+	// Fallback for older browsers
+	const textarea = document.createElement("textarea");
+	textarea.value = prompt;
+	document.body.appendChild(textarea);
+	textarea.select();
+	try {
+		document.execCommand("copy");
+	} catch (err) {
+		console.warn("ExecCommand copy failed", err);
+	}
+	document.body.removeChild(textarea);
+}
+
+function buildAIPrompt(data) {
+	const json = JSON.stringify(data, null, 2);
+	return [
+		"Analyze this food and allergy log for possible correlations.",
+		"Look for patterns where certain foods precede allergy entries the same day or shortly after.",
+		"Surface hypotheses, confidence, and caveats; be concise and cautious about causation.",
+		"Data follows in JSON:",
+		"",
+		"```json",
+		json,
+		"```"
+	].join("\n");
 }
 
 function toggleEntryType() {

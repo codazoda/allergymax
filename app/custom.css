@@ -15,6 +15,22 @@ input {
     gap: 0.5rem;
 }
 
+.link-row {
+    margin: 0.5rem 0 1rem 0;
+}
+
+.export-link {
+    text-decoration: none;
+    font-size: 0.9rem;
+    opacity: 0.75;
+}
+
+.export-link:hover,
+.export-link:focus-visible {
+    text-decoration: underline;
+    opacity: 1;
+}
+
 .input-wrap {
     position: relative;
     width: 100%;
