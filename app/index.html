@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+
+<head>
+
+    <title>Food Log</title>
+
+    <base href="/app/">
+
+    <link rel="stylesheet" type="text/css" href="neat.css">
+    <link rel="stylesheet" type="text/css" href="custom.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+	<link rel="manifest" href="manifest.json">
+
+</head>
+
+<body>
+
+    <p class="header">
+        Food Log
+    </p>
+
+    <p class="center input-row">
+        <button id="entryTypeToggle" type="button" title="Food" aria-pressed="true" class="type-toggle">♨︎</button>
+        <span class="input-wrap">
+            <input name="food" id="foodInput" type="text" placeholder="What food do you want to log?">
+            <button id="clearInput" type="button" aria-label="Clear entry" class="clear-input">&times;</button>
+        </span>
+    </p>
+
+    <div id="log">
+
+        <div id="entries"></div>
+
+        <!--
+        <div class="yesterday row">
+            <div>Yesterday</div>
+            <div id="yesterday" class="right">12345</div>
+        </div>
+        -->
+
+    </div>
+
+    <div id="help" style="display: none;">
+
+        <p>Type the food or drink you had above and press enter. We’ll save it under today’s date and keep your full history.</p>
+        <p>Entries show newest dates first with a list of everything you logged that day.</p>
+
+    </div>
+
+</body>
+
+<script type="text/javascript" src="calories.js"></script>
+
+<script src="https://counter.joeldare.com/counter.js" async></script>
+
+</html>
