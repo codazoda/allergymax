@@ -186,7 +186,7 @@ function updateTypeToggle() {
 	toggle.textContent = isFood ? "♨︎" : "⚠";
 	toggle.title = isFood ? "Food" : "Allergy";
 	toggle.setAttribute("aria-pressed", isFood ? "true" : "false");
-	input.placeholder = isFood ? "What food do you want to log?" : "What allergy do you want to log?";
+	input.placeholder = isFood ? "What food?" : "What allergy?";
 }
 
 function setupEvents() {
