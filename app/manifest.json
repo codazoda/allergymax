@@ -1,6 +1,6 @@
 {
-    "name": "Food Log",
-    "short_name": "Food Log",
+    "name": "AllergyMax",
+    "short_name": "AllergyMax",
     "start_url": ".",
     "display": "standalone",
     "background_color": "silver",
