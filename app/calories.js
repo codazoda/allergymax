@@ -21,6 +21,61 @@ function getDay(date) {
 	return date.toISOString().slice(0, 10);
 }
 
+// Set the install hint based on platform
+function updateInstallHint() {
+	const hint = document.getElementById("installHint");
+	if (!hint) {
+		return;
+	}
+	if (isAppInstalled()) {
+		hint.style.display = "none";
+		return;
+	}
+	hint.style.display = "block";
+	hint.textContent = buildInstallHint();
+}
+
+function buildInstallHint() {
+	const ua = navigator.userAgent || "";
+	const isIOS = /(iPhone|iPad|iPod)/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+	const isAndroid = /Android/i.test(ua);
+	const isWindows = /Windows NT/i.test(ua);
+	const isMacDesktop = /Macintosh/i.test(ua) && !isIOS && !isAndroid;
+	const isEdge = /\sEdg\//.test(ua);
+	const isChrome = /Chrome\//.test(ua) && !isEdge;
+
+	if (isIOS) {
+		return "Install this app on iPhone: Share → More → Save to Home Page.";
+	}
+	if (isAndroid) {
+		return "Install this app on Android: in Chrome, tap ⋮ and choose Add to Home screen.";
+	}
+	if (isMacDesktop) {
+		return "Install this app on macOS: use File → Add to Dock.";
+	}
+	if (isWindows) {
+		if (isEdge) {
+			return "Install this app on Windows: in Edge, go to Settings and more → Apps → Install this site as an app.";
+		}
+		if (isChrome) {
+			return "Install this app on Windows: in Chrome, open ⋮ and pick Install app.";
+		}
+		return "Install this app on Windows: in Chrome or Edge, use the browser menu to install the site as an app.";
+	}
+	return "Install this app from your browser menu: add it to your home screen or dock.";
+}
+
+function isAppInstalled() {
+	if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) {
+		return true;
+	}
+	// iOS Safari exposes standalone state via navigator.standalone
+	if (typeof navigator !== "undefined" && navigator.standalone) {
+		return true;
+	}
+	return false;
+}
+
 // Format a stored date as a readable label
 function formatDayLabel(isoDate) {
 	return new Date(isoDate + "T00:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
@@ -44,6 +99,7 @@ function init() {
 	attachLogClickHandler();
 	setupTypeToggle();
 	setupExportLink();
+	updateInstallHint();
 }
 
 // Function to update the page based on the current user data
