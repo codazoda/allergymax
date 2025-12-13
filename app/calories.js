@@ -45,7 +45,7 @@ function buildInstallHint() {
 	const isChrome = /Chrome\//.test(ua) && !isEdge;
 
 	if (isIOS) {
-		return "Install this app on iPhone: Share → More → Save to Home Page.";
+		return "Install this app on iPhone: Share → More → Add to Home Screen.";
 	}
 	if (isAndroid) {
 		return "Install this app on Android: in Chrome, tap ⋮ and choose Add to Home screen.";
